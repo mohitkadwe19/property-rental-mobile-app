@@ -1,50 +1,139 @@
-# Welcome to your Expo app 👋
+# Property Rental Mobile App
 
-This is an [Expo](https://expo.dev) project created with [`create-expo-app`](https://www.npmjs.com/package/create-expo-app).
+A React Native mobile application for property rental management built with Expo SDK 54.
 
-## Get started
+## Features
 
-1. Install dependencies
+### Customer Features
+
+- Browse and search properties with filters (location, dates, price, guests, amenities)
+- View property details with multiple images
+- Book properties with date selection
+- View and manage bookings (cancel pending/confirmed bookings)
+- Pagination support for large property lists
+
+### Property Owner Features
+
+- Add new properties with images and amenities
+- Manage property listings (edit, delete)
+- Set availability dates
+- View and respond to booking requests (accept/reject)
+- Dashboard with property statistics
+
+### Admin Features
+
+- Approve/reject property listings
+- Activate/deactivate properties and users
+- View all users and bookings
+- Dashboard with analytics:
+  - Total properties, users, bookings, revenue
+  - Popular properties (by booking count)
+  - Booking trends (monthly chart)
+
+## Tech Stack
+
+- **Framework**: React Native with Expo SDK 54
+- **Language**: TypeScript
+- **Navigation**: Expo Router (file-based routing)
+- **State Management**: Zustand
+- **HTTP Client**: Axios
+- **Backend**: JSON Server (mock API)
+
+## Prerequisites
+
+- Node.js 18+
+- npm or yarn
+- Expo CLI (`npm install -g expo-cli`)
+- iOS Simulator (Mac) or Android Emulator
+
+## Installation
+
+1. Clone the repository and navigate to the mobile app:
+
+   ```bash
+   cd property-rental-mobile
+   ```
+
+2. Install dependencies:
 
    ```bash
    npm install
    ```
 
-2. Start the app
+3. Start the JSON Server (mock backend):
 
    ```bash
-   npx expo start
+   npm run server
    ```
 
-In the output, you'll find options to open the app in a
+   This starts the API at `http://localhost:3001`
 
-- [development build](https://docs.expo.dev/develop/development-builds/introduction/)
-- [Android emulator](https://docs.expo.dev/workflow/android-studio-emulator/)
-- [iOS simulator](https://docs.expo.dev/workflow/ios-simulator/)
-- [Expo Go](https://expo.dev/go), a limited sandbox for trying out app development with Expo
+4. Start the Expo development server:
 
-You can start developing by editing the files inside the **app** directory. This project uses [file-based routing](https://docs.expo.dev/router/introduction).
+   ```bash
+   npm start
+   ```
 
-## Get a fresh project
+5. Run on your preferred platform:
+   - Press `i` for iOS Simulator
+   - Press `a` for Android Emulator
+   - Scan QR code with Expo Go app for physical device
 
-When you're ready, run:
+## Test Credentials
 
-```bash
-npm run reset-project
+| Role     | Email             | Password |
+| -------- | ----------------- | -------- |
+| Customer | customer@test.com | password |
+| Owner    | owner@test.com    | password |
+| Admin    | admin@test.com    | password |
+
+## Project Structure
+
+```
+property-rental-mobile/
+├── app/                    # Expo Router pages
+│   ├── (tabs)/            # Tab navigation screens
+│   │   ├── index.tsx      # Home/Dashboard
+│   │   ├── search.tsx     # Property search
+│   │   ├── bookings.tsx   # Bookings list
+│   │   ├── properties.tsx # Property management
+│   │   ├── users.tsx      # User management (admin)
+│   │   └── profile.tsx    # User profile
+│   ├── property/          # Property screens
+│   │   ├── [id].tsx       # Property details
+│   │   ├── [id]/edit.tsx  # Edit property
+│   │   └── new.tsx        # Add new property
+│   ├── booking/           # Booking screens
+│   │   └── [id].tsx       # Booking details
+│   └── auth/              # Authentication screens
+├── src/
+│   ├── services/          # API service functions
+│   ├── stores/            # Zustand state stores
+│   └── types/             # TypeScript type definitions
+├── db.json                # Mock database for JSON Server
+└── package.json
 ```
 
-This command will move the starter code to the **app-example** directory and create a blank **app** directory where you can start developing.
+## API Endpoints
 
-## Learn more
+The app uses JSON Server with the following endpoints:
 
-To learn more about developing your project with Expo, look at the following resources:
+- `GET/POST /users` - User management
+- `GET/POST/PATCH/DELETE /properties` - Property CRUD
+- `GET/POST/PATCH /bookings` - Booking management
 
-- [Expo documentation](https://docs.expo.dev/): Learn fundamentals, or go into advanced topics with our [guides](https://docs.expo.dev/guides).
-- [Learn Expo tutorial](https://docs.expo.dev/tutorial/introduction/): Follow a step-by-step tutorial where you'll create a project that runs on Android, iOS, and the web.
+Pagination supported via `_page` and `_limit` query params.
 
-## Join the community
+## Available Scripts
 
-Join our community of developers creating universal apps.
+- `npm start` - Start Expo development server
+- `npm run server` - Start JSON Server on port 3001
+- `npm run ios` - Run on iOS Simulator
+- `npm run android` - Run on Android Emulator
+- `npm run lint` - Run ESLint
 
-- [Expo on GitHub](https://github.com/expo/expo): View our open source platform and contribute.
-- [Discord community](https://chat.expo.dev): Chat with Expo users and ask questions.
+## Environment Configuration
+
+The app connects to the API at `http://localhost:3001` by default. To change this, update the base URL in `src/services/api.ts`.
+
+For physical device testing, replace `localhost` with your machine's IP address.

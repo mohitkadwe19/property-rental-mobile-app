@@ -1,0 +1,187 @@
+{
+  "users": [
+    {
+      "id": "1",
+      "email": "customer@test.com",
+      "password": "password",
+      "name": "John Customer",
+      "role": "customer",
+      "phone": "555-0101",
+      "isActive": true,
+      "createdAt": "2024-01-15T00:00:00.000Z"
+    },
+    {
+      "id": "2",
+      "email": "owner@test.com",
+      "password": "password",
+      "name": "Jane Owner",
+      "role": "owner",
+      "phone": "555-0102",
+      "isActive": true,
+      "createdAt": "2024-01-10T00:00:00.000Z"
+    },
+    {
+      "id": "3",
+      "email": "admin@test.com",
+      "password": "password",
+      "name": "Admin User",
+      "role": "admin",
+      "phone": "555-0100",
+      "isActive": true,
+      "createdAt": "2024-01-01T00:00:00.000Z"
+    }
+  ],
+  "properties": [
+    {
+      "id": "1",
+      "ownerId": "2",
+      "title": "Cozy Downtown Apartment",
+      "description": "A beautiful apartment in the heart of downtown with stunning city views.",
+      "propertyType": "apartment",
+      "location": {
+        "address": "123 Main Street",
+        "city": "New York",
+        "state": "NY",
+        "country": "USA",
+        "zipCode": "10001"
+      },
+      "pricePerNight": 150,
+      "capacity": 4,
+      "bedrooms": 2,
+      "bathrooms": 1,
+      "amenities": [
+        "wifi",
+        "ac",
+        "kitchen",
+        "tv"
+      ],
+      "images": [
+        "https://images.unsplash.com/photo-1502672260266-1c1ef2d93688?w=800"
+      ],
+      "availability": {
+        "startDate": "2024-01-01",
+        "endDate": "2024-12-31"
+      },
+      "isActive": true,
+      "status": "approved",
+      "createdAt": "2024-01-10T00:00:00.000Z",
+      "updatedAt": "2024-01-10T00:00:00.000Z"
+    },
+    {
+      "id": "2",
+      "ownerId": "2",
+      "title": "Beach House Paradise",
+      "description": "Luxurious beach house with private access to a pristine beach.",
+      "propertyType": "house",
+      "location": {
+        "address": "456 Ocean Drive",
+        "city": "Miami",
+        "state": "FL",
+        "country": "USA",
+        "zipCode": "33139"
+      },
+      "pricePerNight": 350,
+      "capacity": 8,
+      "bedrooms": 4,
+      "bathrooms": 3,
+      "amenities": [
+        "wifi",
+        "pool",
+        "parking",
+        "ac",
+        "kitchen",
+        "tv",
+        "washer",
+        "dryer",
+        "heating"
+      ],
+      "images": [
+        "https://images.unsplash.com/photo-1499793983690-e29da59ef1c2?w=800"
+      ],
+      "availability": {
+        "startDate": "2024-01-01",
+        "endDate": "2024-12-31"
+      },
+      "isActive": true,
+      "status": "approved",
+      "createdAt": "2024-01-12T00:00:00.000Z",
+      "updatedAt": "2026-01-21T19:53:52.445Z"
+    },
+    {
+      "id": "3",
+      "ownerId": "2",
+      "title": "Mountain Cabin Retreat",
+      "description": "Rustic cabin in the mountains, perfect for a peaceful getaway.",
+      "propertyType": "cabin",
+      "location": {
+        "address": "789 Pine Road",
+        "city": "Aspen",
+        "state": "CO",
+        "country": "USA",
+        "zipCode": "81611"
+      },
+      "pricePerNight": 200,
+      "capacity": 6,
+      "bedrooms": 3,
+      "bathrooms": 2,
+      "amenities": [
+        "wifi",
+        "heating",
+        "kitchen",
+        "parking"
+      ],
+      "images": [
+        "https://images.unsplash.com/photo-1449158743715-0a90ebb6d2d8?w=800"
+      ],
+      "availability": {
+        "startDate": "2024-01-01",
+        "endDate": "2024-12-31"
+      },
+      "isActive": true,
+      "status": "pending",
+      "createdAt": "2024-01-14T00:00:00.000Z",
+      "updatedAt": "2024-01-14T00:00:00.000Z"
+    }
+  ],
+  "bookings": [
+    {
+      "id": "1",
+      "propertyId": "1",
+      "customerId": "1",
+      "ownerId": "2",
+      "checkIn": "2024-02-15",
+      "checkOut": "2024-02-18",
+      "guests": 2,
+      "totalPrice": 450,
+      "status": "confirmed",
+      "createdAt": "2024-01-20T00:00:00.000Z",
+      "updatedAt": "2024-01-21T00:00:00.000Z"
+    },
+    {
+      "id": "2",
+      "propertyId": "2",
+      "customerId": "1",
+      "ownerId": "2",
+      "checkIn": "2024-03-01",
+      "checkOut": "2024-03-05",
+      "guests": 4,
+      "totalPrice": 1400,
+      "status": "cancelled",
+      "createdAt": "2024-01-25T00:00:00.000Z",
+      "updatedAt": "2026-01-21T17:01:52.355Z"
+    },
+    {
+      "propertyId": "2",
+      "customerId": "1",
+      "ownerId": "2",
+      "checkIn": "2026-01-21",
+      "checkOut": "2026-01-22",
+      "guests": 1,
+      "totalPrice": 350,
+      "status": "confirmed",
+      "createdAt": "2026-01-21T17:11:08.112Z",
+      "updatedAt": "2026-01-21T17:51:03.369Z",
+      "id": "IEj9INh"
+    }
+  ]
+}
